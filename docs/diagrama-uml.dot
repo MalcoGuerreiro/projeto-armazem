@@ -1,0 +1,40 @@
+digraph UML {
+  graph [rankdir=TB, splines=polyline, nodesep=.45, ranksep=.75, bgcolor="white", pad=.2, fontname="Arial", label="Projeto Armazém V2 — Diagrama de classes (modelo)", labelloc=t, fontsize=22];
+  node [shape=record, fontname="Arial", fontsize=10, style=filled, fillcolor="#f7f9fc", color="#41556d", margin=".12,.08"];
+  edge [fontname="Arial", fontsize=9, color="#41556d", arrowsize=.8];
+  Produto [label="{«abstract» Produto|- codigo: int\l- nome, descricao: String\l- precoUnitario, peso: double\l- quantidadeEstoque, estoqueMinimo: int\l- tempoSeparacao: int\l|+ getTipo(): String\l+ calcularTaxaManuseio(): double\l+ exibirDetalhes(): String\l+ reabastecer(int)\l+ retirarEstoque(int)\l+ estoqueBaixo(): boolean\l+ estaVencido(): boolean\l+ getPesoTotal(): double\l}"];
+  ProdutoPerecivel [label="{«abstract» ProdutoPerecivel|- dataValidade: LocalDate\l- temperaturaConservacao: double\l|+ estaVencido(): boolean\l+ reabastecer(int, LocalDate)\l+ exibirDetalhes(): String\l}"];
+  Alimento [label="{Alimento|- categoria: String\l- organico: boolean\l|+ getTipo(): String\l+ calcularTaxaManuseio(): double\l+ exibirDetalhes(): String\l}"];
+  Bebida [label="{Bebida|- volume: int\l- alcoolica: boolean\l|+ getTipo(): String\l+ calcularTaxaManuseio(): double\l+ exibirDetalhes(): String\l+ getTaxaEmbalagemEspecial(): double\l+ getInstrucoesManuseio(): String\l}"];
+  Eletronico [label="{Eletronico|- voltagem, garantia: int\l|+ getTipo(): String\l+ calcularTaxaManuseio(): double\l+ exibirDetalhes(): String\l+ getTaxaEmbalagemEspecial(): double\l+ getInstrucoesManuseio(): String\l}"];
+  Fragil [fillcolor="#fff4db", label="{«interface» Fragil|+ getTaxaEmbalagemEspecial(): double\l+ getInstrucoesManuseio(): String\l}"];
+  GerenciavelEstoque [fillcolor="#fff4db", label="{«interface» GerenciavelEstoque|+ adicionarProduto(Produto)\l+ atualizarProduto(int, Produto)\l+ removerProduto(int)\l+ buscarProduto(int): Produto\l}"];
+  Usuario [label="{«abstract» Usuario|- nome, email, senha: String\l|+ conferirSenha(String): boolean\l+ getPerfil(): String\l}"];
+  Cliente [label="{Cliente|+ getPerfil(): String\l}"];
+  GerenteArmazem [label="{GerenteArmazem|- armazem: Armazem\l|+ getArmazem(): Armazem\l+ setArmazem(Armazem)\l+ getPerfil(): String\l}"];
+  Endereco [label="{Endereco|- rua, numero, cidade: String\l|+ getRua(): String\l+ getNumero(): String\l+ getCidade(): String\l}"];
+  Armazem [label="{Armazem|- nome: String\l- endereco: Endereco\l- capacidadeMaxima: double\l- produtos: ArrayList de Produto\l- proximoCodigo: int\l|+ adicionarProduto(Produto)\l+ atualizarProduto(int, Produto)\l+ removerProduto(int)\l+ buscarProduto(int): Produto\l+ reabastecerProduto(int, int)\l+ reabastecerProduto(int, int, LocalDate)\l+ getPesoOcupado(): double\l+ getEspacoDisponivel(): double\l+ getProdutosDisponiveis(): ArrayList\l}"];
+  ItemPedido [label="{ItemPedido|- produto: Produto\l- quantidade: int\l- congelado: boolean\l- nomeFinal: String\l- valorFinal: double\l- tempoFinal: long\l|+ calcularValor(): double\l+ calcularTempo(): long\l+ getQuantidade(): int\l}"];
+  Pedido [label="{Pedido|- cliente: Cliente\l- armazem: Armazem\l- itens: ArrayList de ItemPedido\l- status: String\l|+ adicionarItem(Produto, int)\l+ removerItem(ItemPedido)\l+ calcularTotal(): double\l+ calcularTempoEspera(): long\l+ calcularTaxaEmbalagem(Produto): double\l+ finalizar()\l}"];
+  DadosSistema [label="{DadosSistema|- usuarios: ArrayList de Usuario\l- armazens: ArrayList de Armazem\l- pedidos: ArrayList de Pedido\l|+ cadastrarUsuario(Usuario)\l+ autenticar(String, String): Usuario\l+ cadastrarArmazem(GerenteArmazem, Armazem)\l+ abrirPedido(Cliente, Armazem): Pedido\l+ finalizarPedido(Pedido)\l}"];
+  ArquivoDados [label="{ArquivoDados|+ salvar(DadosSistema, String)\l+ carregar(String): DadosSistema\l}"];
+  ArquivoDados -> DadosSistema [style=dashed, arrowhead=open, label="salva / carrega"];
+  Produto -> ProdutoPerecivel [dir=back, arrowtail=empty]; Produto -> Eletronico [dir=back, arrowtail=empty];
+  ProdutoPerecivel -> Alimento [dir=back, arrowtail=empty]; ProdutoPerecivel -> Bebida [dir=back, arrowtail=empty];
+  Fragil -> Bebida [dir=back, arrowtail=empty, style=dashed]; Fragil -> Eletronico [dir=back, arrowtail=empty, style=dashed];
+  Usuario -> Cliente [dir=back, arrowtail=empty]; Usuario -> GerenteArmazem [dir=back, arrowtail=empty];
+  GerenciavelEstoque -> Armazem [dir=back, arrowtail=empty, style=dashed];
+  Armazem -> Endereco [dir=back, arrowtail=diamond, taillabel="1", headlabel="1"];
+  Armazem -> Produto [dir=back, arrowtail=odiamond, taillabel="1", headlabel="0..*", constraint=false];
+  Pedido -> ItemPedido [dir=back, arrowtail=diamond, taillabel="1", headlabel="0..*"];
+  ItemPedido -> Produto [dir=back, arrowtail=odiamond, headlabel="1", constraint=false];
+  Pedido -> Cliente [dir=back, arrowtail=odiamond, headlabel="1", constraint=false];
+  Pedido -> Armazem [dir=back, arrowtail=odiamond, headlabel="1", constraint=false];
+  GerenteArmazem -> Armazem [dir=back, arrowtail=odiamond, headlabel="0..1"];
+  Pedido -> Fragil [style=dashed, arrowhead=open, label="usa", constraint=false];
+  DadosSistema -> Usuario [dir=back, arrowtail=odiamond, headlabel="0..*"];
+  DadosSistema -> Armazem [dir=back, arrowtail=odiamond, headlabel="0..*", constraint=false];
+  DadosSistema -> Pedido [dir=back, arrowtail=odiamond, headlabel="0..*"];
+  Legenda [shape=note, fillcolor="#ffffff", label="Triângulo vazio: herança / implementação\nLosango cheio: composição\nLosango vazio: agregação\nSerializable: Produto, Usuario, Endereco, Armazem, ItemPedido, Pedido e DadosSistema"];
+  {rank=same; Produto; Usuario; GerenciavelEstoque; Pedido; Fragil}
+}

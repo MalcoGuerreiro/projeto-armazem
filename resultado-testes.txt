@@ -1,0 +1,49 @@
+OK: Login
+OK: Senha errada
+OK: E-mail duplicado
+OK: RN01 nome inv?lido
+OK: RN01 e-mail inv?lido
+OK: RN01 senha curta
+OK: RN02 c?digos sequenciais
+OK: RN03 peso total 76 kg
+OK: RN01 nome
+OK: RN01 n?o altera atributo inv?lido
+OK: RN01 pre?o
+OK: RN01 peso
+OK: RN01 estoque
+OK: RN01 m?nimo
+OK: RN01 tempo
+OK: RN01 volume
+OK: RN01 garantia
+OK: RN01 voltagem
+OK: RN03 cadastro acima da capacidade
+OK: RN03 edi??o acima da capacidade
+OK: RN03 reabastecimento acima da capacidade
+OK: RN03 opera??es recusadas sem alterar estoque
+OK: RN04 validade passada
+OK: RN04 reabastecimento com validade passada
+OK: RN05 taxas polim?rficas
+OK: RN06 interface Fragil
+OK: RN09 pedido vazio
+OK: RN07 quantidade zero
+OK: RN07 itens repetidos somados
+OK: RN07 soma excede estoque
+OK: RN08 exemplo do professor: R$ 1943 e 30 min
+OK: RN09 estoque insuficiente ao finalizar
+OK: RN09 nenhum item descontado se outro falhar
+OK: RN09 baixa e status
+OK: RN04 estoque igual ao m?nimo
+OK: RN09 pedido finalizado n?o pode mudar
+OK: RN09 n?o finalizar duas vezes
+OK: Edi??o preserva c?digo e hist?rico do pedido
+OK: Sobrecarga de reabastecer e validade mais pr?xima
+OK: Remo??o sem reutilizar c?digo
+OK: RN04 produto sem estoque oculto
+OK: RN10 inicia vazio sem arquivo
+OK: RN10 recarrega usu?rios, produtos, armaz?ns e pedidos
+OK: RN10 preserva carrinho aberto e hist?rico
+OK: RN10 preserva pr?ximo c?digo
+TOTAL: 45 verifica??es aprovadas.
+
+Teste executado com o modelo empacotado em JAR (Java 21, release 17).
+Maven e JavaFX indisponíveis: execução da GUI e do comando mvn não validada.
