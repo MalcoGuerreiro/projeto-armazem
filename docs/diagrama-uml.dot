@@ -1,5 +1,5 @@
 digraph UML {
-  graph [rankdir=TB, splines=polyline, nodesep=.45, ranksep=.75, bgcolor="white", pad=.2, fontname="Arial", label="Projeto Armazém V2 — Diagrama de classes (modelo)", labelloc=t, fontsize=22];
+  graph [rankdir=TB, splines=polyline, nodesep=.45, ranksep=.75, bgcolor="white", pad=.2, fontname="Arial", label="Projeto Armazém - Diagrama de classes", labelloc=t, fontsize=22];
   node [shape=record, fontname="Arial", fontsize=10, style=filled, fillcolor="#f7f9fc", color="#41556d", margin=".12,.08"];
   edge [fontname="Arial", fontsize=9, color="#41556d", arrowsize=.8];
   Produto [label="{«abstract» Produto|- codigo: int\l- nome, descricao: String\l- precoUnitario, peso: double\l- quantidadeEstoque, estoqueMinimo: int\l- tempoSeparacao: int\l|+ getTipo(): String\l+ calcularTaxaManuseio(): double\l+ exibirDetalhes(): String\l+ reabastecer(int)\l+ retirarEstoque(int)\l+ estoqueBaixo(): boolean\l+ estaVencido(): boolean\l+ getPesoTotal(): double\l}"];

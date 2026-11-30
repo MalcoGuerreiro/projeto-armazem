@@ -54,9 +54,9 @@ O projeto utiliza encapsulamento, abstração, herança, polimorfismo, interface
 
 ## Diagrama de classes
 
-![Diagrama UML do modelo](docs/diagrama-uml.png)
+![Diagrama de classes do Projeto Armazém](docs/diagrama-uml.svg)
 
-O diagrama representa as principais classes do modelo de negócio, sem detalhar todos os métodos auxiliares ou as classes de interface gráfica. Também está disponível em [SVG](docs/diagrama-uml.svg) e [DOT](docs/diagrama-uml.dot).
+O diagrama representa as principais classes do modelo de negócio, sem detalhar todos os métodos auxiliares ou as classes de interface gráfica. O arquivo vetorial [SVG](docs/diagrama-uml.svg) e o código-fonte [DOT](docs/diagrama-uml.dot) estão disponíveis na pasta de documentação.
 
 ## Como executar
 
@@ -99,7 +99,6 @@ projeto-armazem/
 │   └── test/java/       # TesteModelo.java
 ├── docs/
 │   ├── capturas/        # Imagens da aplicação
-│   ├── diagrama-uml.png
 │   ├── diagrama-uml.svg
 │   └── diagrama-uml.dot
 ├── pom.xml

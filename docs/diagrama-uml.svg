@@ -9,7 +9,7 @@
 <g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(14.4 1165.4)">
 <title>UML</title>
 <polygon fill="white" stroke="transparent" points="-14.4,14.4 -14.4,-1165.4 1376.9,-1165.4 1376.9,14.4 -14.4,14.4"/>
-<text text-anchor="middle" x="681.25" y="-1129.4" font-family="Arial" font-size="22.00">Projeto Armazém V2 — Diagrama de classes (modelo)</text>
+<text text-anchor="middle" x="681.25" y="-1129.4" font-family="Arial" font-size="22.00">Projeto Armazém - Diagrama de classes</text>
 <!-- Produto -->
 <g id="node1" class="node">
 <title>Produto</title>
